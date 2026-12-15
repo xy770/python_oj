@@ -1,9 +1,22 @@
-# 1017: 质数的和与积
-# 写你自己的代码。保存后在 Vim 里按 Space u 提交。
+primes = []
+composite = [False] * 10001
+for i in range(2, 10000):
+    if not composite[i]:
+        primes.append(i)
 
-def main():
-    pass
+    for p in primes:
+        v = p * i
+        if v > 10000:
+            break
+        composite[v] = True
+        if i % p == 0:
+            break
 
+n = int(input())
+lv = n // 2
+rv = n - lv
+while lv not in primes or rv not in primes:
+    lv -= 1
+    rv += 1
 
-if __name__ == '__main__':
-    main()
+print(lv * rv)

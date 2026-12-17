@@ -1,8 +1,20 @@
-# 1023: 重复元素的判定
-# 写你自己的代码。保存后在 Vim 里按 Space u 提交。
-
 def main():
-    pass
+    n = int(input())
+    nums = set()
+    result = False
+    index = []
+    for i in range(n):
+        line = int(input())
+        if line in nums:
+            result = True
+            index.append(i)
+        nums.add(line)
+    if result:
+        for i in index:
+            print(True)
+            print(i)
+        return
+    print(False)
 
 
 if __name__ == '__main__':

@@ -1,20 +1,17 @@
 def main():
+    occur = {}
     n = int(input())
-    nums = set()
+    nums = [int(input()) for _ in range(n)]
     result = False
-    index = []
-    for i in range(n):
-        line = int(input())
-        if line in nums:
+    for i, n in enumerate(nums):
+        occur[n] = occur.get(n, 0) + 1
+        if occur[n] == 2:
             result = True
-            index.append(i)
-        nums.add(line)
-    if result:
-        for i in index:
             print(True)
-            print(i)
-        return
-    print(False)
+            print(i + 1)
+            break
+    if not result:
+        print(False)
 
 
 if __name__ == '__main__':

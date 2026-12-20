@@ -1,8 +1,7 @@
-# 1042: 星号三角形
-# 写你自己的代码。保存后在 Vim 里按 Space u 提交。
-
 def main():
-    pass
+    n = int(input())
+    for i in range(1, n + 1, 2):
+        print(str.center("*" * i, n))
 
 
 if __name__ == '__main__':

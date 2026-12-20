@@ -1,8 +1,11 @@
-# 1046: 有理数四则运算1
-# 写你自己的代码。保存后在 Vim 里按 Space u 提交。
+from fractions import Fraction
+
 
 def main():
-    pass
+    n1, d1 = map(int, input().split('/'))
+    n2, d2 = map(int, input().split('/'))
+    result = Fraction(n1, d1) + Fraction(n2, d2)
+    print(f"{result.numerator}/{result.denominator}")
 
 
 if __name__ == '__main__':

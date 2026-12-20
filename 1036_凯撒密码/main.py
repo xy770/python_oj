@@ -1,9 +1,20 @@
-# 1036: 凯撒密码
-# 写你自己的代码。保存后在 Vim 里按 Space u 提交。
+import re
+
 
 def main():
-    pass
+    origin = input()
+    offset = int(input())
 
+    def repl(m):
+        m = m.group(0)
+        if 'a' <= m <= 'z':
+            return chr((ord(m) - ord('a') + offset) % 26 + ord('a'))
+        elif 'A' <= m <= 'Z':
+            return chr((ord(m) - ord('A') + offset) % 26 + ord('A'))
+        return m
+
+    result = re.sub(r"[a-zA-Z]", repl, origin)
+    print(result)
 
 if __name__ == '__main__':
     main()

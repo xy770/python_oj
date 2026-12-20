@@ -1,8 +1,11 @@
-# 1031: 小型登陆系统
-# 写你自己的代码。保存后在 Vim 里按 Space u 提交。
-
 def main():
-    pass
+    for _ in range(3):
+        user = input()
+        pwd = input()
+        if user == 'Pile' and pwd == 'MAKIKAWAYI':
+            print("SUCCESS")
+            return
+    print("FAILED")
 
 
 if __name__ == '__main__':

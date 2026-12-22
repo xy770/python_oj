@@ -1,8 +1,12 @@
-# 1069: 梅森素数
-# 写你自己的代码。保存后在 Vim 里按 Space u 提交。
-
 def main():
-    pass
+    r = int(input())
+    result = f"{2**r-1}"
+    lengh = len(result)
+    print(lengh)
+    tail = "0" * (500 - lengh) + result[-500:]
+    for i in range(0,451,50):
+        print(tail[i:i+50])
+    print(result[0])
 
 
 if __name__ == '__main__':

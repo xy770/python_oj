@@ -1,8 +1,18 @@
-# 1088: 列表递归降维
-# 写你自己的代码。保存后在 Vim 里按 Space u 提交。
+import sys
+from collections.abc import Iterable
+
+
+def flatten_deep(lst):
+    for i in lst:
+        if isinstance(i, Iterable):
+            yield from flatten_deep(i)
+        else:
+            yield i
 
 def main():
-    pass
+    for row in sys.stdin:
+        row = row.rstrip('\r\n')
+        print([x for x in flatten_deep(eval(row))])
 
 
 if __name__ == '__main__':

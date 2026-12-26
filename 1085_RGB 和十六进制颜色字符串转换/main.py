@@ -1,9 +1,6 @@
 import re
 import sys
-
-
-def main():
-    for s in sys.stdin:
+for s in sys.stdin:
         s = s.rstrip('\r\n')
         if s[0] == '#':
             r = int(s[1:3], 16)
@@ -15,7 +12,3 @@ def main():
             assert m is not None
             dex = lambda s: f"{int(s):02X}"
             print(f'#{dex(m.group(1))}{dex(m.group(2))}{dex(m.group(3))}')
-
-
-if __name__ == '__main__':
-    main()

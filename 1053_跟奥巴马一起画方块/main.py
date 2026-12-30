@@ -1,9 +1,6 @@
-# 1053: 跟奥巴马一起画方块
-# 写你自己的代码。保存后在 Vim 里按 Space u 提交。
+import math
 
-def main():
-    pass
-
-
-if __name__ == '__main__':
-    main()
+n, c = input().split()
+n = int(n)
+for i in range(math.floor(n/2+0.5)):
+    print(n * c)
